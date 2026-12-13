@@ -1,0 +1,46 @@
+
+*{box-sizing:border-box}
+:root{--bg:#07070d;--panel:#12121e;--panel2:#191928;--line:#26263a;--txt:#f4f4fa;--mut:#a7a7c2;--blue:#00a8ff;--purple:#c026ff;--grad:linear-gradient(92deg,#0090ff,#7b2bff 55%,#d600ff)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:Archivo,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 48px}
+.hero{text-align:center;padding:26px 16px 8px;background:radial-gradient(640px 300px at 18% 0%,rgba(0,144,255,.22),transparent 65%),radial-gradient(640px 300px at 84% 0%,rgba(214,0,255,.20),transparent 65%)}
+.hero img.logo{width:min(560px,94vw);height:auto;display:block;margin:0 auto;border-radius:18px}
+.handle{display:inline-flex;align-items:center;min-height:40px;margin-top:14px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(18,18,30,.85);font-weight:700;font-size:15px;text-decoration:none}
+.handle b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:520px;margin:14px auto 0;color:var(--mut);font-size:16.5px;line-height:1.55}
+.hero p.lead strong{color:var(--txt)}
+.trust{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px auto 4px;max-width:640px}
+.trust span{font-size:13.5px;font-weight:700;color:#d9d9ee;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(7,7,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:20px}
+.bar-in{max-width:1080px;margin:0 auto;padding:12px 16px}
+.search{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--txt);font:600 16px Archivo,sans-serif;padding:12px 16px;outline:none}
+.search:focus{border-color:var(--blue)}
+.search::placeholder{color:#7d7d99}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:#d9d9ee;font:700 14px Archivo,sans-serif;cursor:pointer}
+.chip.active{background:var(--grad);border-color:transparent;color:#fff}
+.cat{padding-top:34px;scroll-margin-top:150px}
+.cat-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cat h2{margin:0;font-size:clamp(24px,5vw,34px);font-style:italic;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+.cat h2::after{content:"";display:block;height:4px;width:64px;border-radius:4px;background:var(--grad);margin-top:6px}
+.count{color:var(--mut);font-weight:700;font-size:14px}
+.cat-desc{color:var(--mut);margin:10px 0 16px;line-height:1.5;font-size:15.5px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#3d3d5c;transform:translateY(-2px)}
+.ph{background:#fff;display:block;aspect-ratio:1/1;padding:14px}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}
+.info{display:flex;flex-direction:column;gap:8px;padding:14px;flex:1}
+.name{font-weight:700;font-size:15px;line-height:1.35;flex:1}
+.price{font-size:21px;font-weight:900;letter-spacing:-.01em}
+.buy{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--grad);color:#fff;font-weight:800;font-size:15px;padding:10px}
+.empty{display:none;text-align:center;color:var(--mut);padding:48px 16px;font-size:16px;line-height:1.6}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:22px;color:var(--mut);font-size:14px;line-height:1.65;text-align:center}
+footer a{color:#7cc7ff;font-weight:700}
+footer .warn{color:#d9d9ee;font-weight:700}
+@media(max-width:699px){.bar{position:static}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
