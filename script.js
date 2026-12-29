@@ -86,14 +86,29 @@ document.querySelectorAll('[data-img]').forEach(img => img.src = foto(img.datase
 
 const $ = id => document.getElementById(id);
 let atual = 'Todos';
+let produtosPainel = [];
 
 function mostrar() {
   const termo = limpar($('busca').value);
-  const lista = produtos.filter(p => (atual === 'Todos' || p.cat === atual) && limpar(p.nome).includes(termo));
-  $('grade').innerHTML = lista.map(p => `<a class="item" href="${LOJA + p.link}/">
-    <img loading="lazy" src="${foto(p.nome, p.cat)}" alt=""><span>${p.nome}</span>
-    <b>R$ ${p.preco}</b><span class="btn">Comprar na loja</span></a>`).join('');
+  const todos = [...produtos, ...produtosPainel];
+  const lista = todos.filter(p => (atual === 'Todos' || p.cat === atual) && limpar(p.nome).includes(termo));
+  $('grade').innerHTML = lista.map(p => {
+    const href = p.painel ? p.link : LOJA + p.link + '/';
+    const imagem = p.painel ? (p.foto || '') : foto(p.nome, p.cat);
+    const preco = p.painel ? formatarPreco(p.preco) : 'R$ ' + p.preco;
+    return `<a class="item" href="${escapar(href)}">
+    <img loading="lazy" src="${escapar(imagem)}" alt=""><span>${escapar(p.nome)}</span>
+    <b>${escapar(preco)}</b><span class="btn">Comprar na loja</span></a>`;
+  }).join('');
   $('vazio').hidden = lista.length > 0;
+}
+
+function garantirFiltro(cat) {
+  if (!cat || [...$('filtros').children].some(b => b.dataset.cat === cat)) return;
+  const b = document.createElement('button');
+  b.dataset.cat = b.textContent = cat;
+  b.onclick = () => escolher(cat);
+  $('filtros').append(b);
 }
 
 function escolher(cat) {
@@ -245,14 +260,19 @@ document.getElementById("form-produto").addEventListener("submit", async functio
   if (typeof db === "undefined" || !db) return;
   try {
     const snap = await db.collection("produtos_tarja").orderBy("criadoEm").get();
-    snap.forEach(function (doc) {
+    produtosPainel = snap.docs.map(function (doc) {
       const p = doc.data();
-      const a = document.createElement("a");
-      a.className = "item";
-      a.href = p.link;
-      a.innerHTML = '<img loading="lazy" src="' + (p.foto || "") + '" alt=""><span>' + escapar(p.nome) + '</span><b>' + escapar(formatarPreco(p.preco)) + '</b><span class="btn">Comprar na loja</span>';
-      document.getElementById("grade").appendChild(a);
+      return {
+        painel: true,
+        cat: p.categoria || "Outros",
+        nome: p.nome || "",
+        preco: p.preco || "",
+        link: p.link || "#",
+        foto: p.foto || ""
+      };
     });
+    produtosPainel.forEach(function (p) { garantirFiltro(p.cat); });
+    mostrar();
   } catch (err) { console.warn("Produtos do painel não carregaram.", err); }
 })();
 
