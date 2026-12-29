@@ -95,3 +95,16 @@ nav span{font-size:.8rem}
 /* Topo v4: sem a frase, logo preenchendo metade da área */
 .logo{height:auto;width:min(560px,50vw)}
 @media(max-width:720px){.logo{width:min(420px,88vw)}}
+
+/* Responsivo: sem área vazia lateral no celular, fotos redondas */
+html,body{overflow-x:hidden;max-width:100%}
+.onda::after{right:0;width:46vw}
+.item img{border-radius:50%;background:#fff;padding:10px}
+@media(max-width:720px){
+ .wrap{width:94%}
+ .hero{gap:8px;padding:18px 0}
+ .hero-fundo{left:-30%;width:150%;height:64%}
+ .arte{max-width:min(320px,86vw)}
+ .faixa{gap:18px;padding:38px 0}
+ #catalogo{padding:40px 0}
+}
