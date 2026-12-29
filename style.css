@@ -108,3 +108,6 @@ html,body{overflow-x:hidden;max-width:100%}
  .faixa{gap:18px;padding:38px 0}
  #catalogo{padding:40px 0}
 }
+
+/* Forma da faixa encostada na borda, sem vão na direita */
+.onda::after{right:-5vw;width:52vw}

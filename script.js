@@ -235,9 +235,9 @@ document.getElementById("form-produto").addEventListener("submit", async functio
   if (!('IntersectionObserver' in window)) { alvos.forEach(function(el){ el.classList.add('visivel'); }); return; }
   var observador = new IntersectionObserver(function(entradas){
     entradas.forEach(function(entrada){
-      if (entrada.isIntersecting) { entrada.target.classList.add('visivel'); observador.unobserve(entrada.target); }
+      entrada.target.classList.toggle('visivel', entrada.isIntersecting);
     });
   }, { threshold: 0.08 });
   alvos.forEach(function(el){ observador.observe(el); });
-  setTimeout(function(){ alvos.forEach(function(el){ el.classList.add('visivel'); }); }, 2500);
+
 })();
