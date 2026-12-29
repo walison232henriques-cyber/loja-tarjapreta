@@ -72,3 +72,11 @@ footer p{background:#0a0a12;color:#a7a7c2;text-align:center;font-size:.75rem;pad
 .surge-direita{transform:translateX(90px)}
 .surge-esquerda.visivel,.surge-direita.visivel{opacity:1;transform:translateX(0)}
 @media(prefers-reduced-motion:reduce){.surge-esquerda,.surge-direita{opacity:1;transform:none;transition:none}}
+
+/* Ajuste do topo: logo maior, textos menores, botão legível */
+.logo{height:110px;border-radius:16px}
+h1{font-size:clamp(1.5rem,3.2vw,2.2rem)}
+.hero-texto p{font-size:.92rem;max-width:380px}
+.btn.claro{color:#3b0764}
+nav span{color:#e6f3ff}
+@media(max-width:720px){.logo{height:84px}}
