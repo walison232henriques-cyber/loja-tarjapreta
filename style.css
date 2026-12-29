@@ -88,3 +88,6 @@ h1{font-size:clamp(1.25rem,2.6vw,1.8rem)}
 .hero-texto p{font-size:.85rem;max-width:340px}
 nav span{font-size:.8rem}
 @media(max-width:720px){.logo{height:120px}}
+
+/* Selo Grupo AFL no rodapé */
+.selo-afl{display:block;width:120px;height:auto;margin:0 auto;padding:18px 0 26px;background:#0a0a12}
