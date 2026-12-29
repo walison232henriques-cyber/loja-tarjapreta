@@ -80,3 +80,11 @@ h1{font-size:clamp(1.5rem,3.2vw,2.2rem)}
 .btn.claro{color:#3b0764}
 nav span{color:#e6f3ff}
 @media(max-width:720px){.logo{height:84px}}
+
+/* Topo v3: logo maior, textos menores, azul mais escuro */
+:root{--v1:#003a8c;--v2:#0066cc}
+.logo{height:170px;border-radius:0}
+h1{font-size:clamp(1.25rem,2.6vw,1.8rem)}
+.hero-texto p{font-size:.85rem;max-width:340px}
+nav span{font-size:.8rem}
+@media(max-width:720px){.logo{height:120px}}
