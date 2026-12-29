@@ -111,3 +111,9 @@ html,body{overflow-x:hidden;max-width:100%}
 
 /* Forma da faixa encostada na borda, sem vão na direita */
 .onda::after{right:-5vw;width:52vw}
+
+/* Botões roxo neon */
+.btn{background:linear-gradient(92deg,#8b2bff,#d600ff);color:#fff;box-shadow:0 0 18px rgba(192,38,255,.75),0 0 42px rgba(192,38,255,.35)}
+.btn:hover{box-shadow:0 0 26px rgba(214,0,255,.95),0 0 60px rgba(192,38,255,.5)}
+.btn.claro{background:#fff;color:#5b21b6;box-shadow:0 0 18px rgba(192,38,255,.55)}
+#filtros button[aria-pressed=true]{background:linear-gradient(92deg,#8b2bff,#d600ff);box-shadow:0 0 16px rgba(192,38,255,.7)}
