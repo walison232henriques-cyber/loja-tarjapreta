@@ -266,3 +266,24 @@ document.getElementById("form-produto").addEventListener("submit", async functio
 
 atualizarContagens();
 carregarProdutos();
+
+/* Animação suave: blocos surgem da borda para o centro ao abrir e rolar */
+(function(){
+  var alvos = document.querySelectorAll('.surge-esquerda, .surge-direita');
+  if (!('IntersectionObserver' in window)) {
+    alvos.forEach(function(el){ el.classList.add('visivel'); });
+    return;
+  }
+  var observador = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(entrada){
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('visivel');
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  alvos.forEach(function(el){ observador.observe(el); });
+  setTimeout(function(){
+    alvos.forEach(function(el){ el.classList.add('visivel'); });
+  }, 2500);
+})();
