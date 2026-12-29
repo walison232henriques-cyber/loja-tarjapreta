@@ -1,151 +1,99 @@
-
-
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyAN8jM6CJgV52SpJuzl1Pw-2EifgAu6-M8",
-  authDomain: "minhas-vendas-668ae.firebaseapp.com",
-  projectId: "minhas-vendas-668ae",
-  storageBucket: "minhas-vendas-668ae.firebasestorage.app",
-  messagingSenderId: "72175547279",
-  appId: "1:72175547279:web:a1b1444e16da7769dad1fa",
-  measurementId: "G-L1PGSH53KR"
+const BASE = 'https://tarjasuplementos.walisonhenriques.com.br/imagens/';
+const LOJA = 'https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/';
+// categoria => [nome, preço, final do link na loja]
+const CATALOGO = {
+'Whey Protein': [
+['Whey Turbo Refil (907g) Morango - Black Skull','119,90','whey-turbo-refil-907g-black-skull-u7zyk'],
+['Super Whey Refil 900g Baunilha - Max Titanium','139,90','super-whey-refil-900g-max-titanium-1lomc'],
+['Super Whey Refil 900g Chocolate - Max Titanium','139,90','super-whey-refil-900g-chocolate-max-titanium-1j7zo'],
+['Super Whey Refil 900g Morango - Max Titanium','139,90','super-whey-refil-900g-morango-max-titanium-16eeu'],
+['Whey Protein 100% Refil 900g Leitinho - Health Time Nutrition','149,90','whey-protein-100-refil-900g-leitinho-health-time-nutrition-wv3qf'],
+['Whey Protein 100% Refil 900g Chocolate Branco - Health Time Nutrition','149,90','whey-protein-100-refil-900g-chocolate-branco-health-time-nutrition-f3i65'],
+['True Whey Hidrolisado e Isolado 418g','219,90','true-whey-hidrolisado-e-isolado-418g-ebavv'],
+['Whey Protein Isolado Dux 450g','289,90','whey-protein-isolado-dux-450g-ng7j2'],
+['Whey Protein Isolado Dux 900g','449,90','whey-protein-isolado-dux-900g-mo2ib']],
+'Creatina': [
+['Creatina Monohidratada (300g) - New Millen','59,90','creatina-monohidratada-300g-new-millen-1lcol'],
+['Creatine 100% Pure 300g - Atlhetica Nutrition','69,90','creatine-100-pure-300g-atlhetica-nutrition-1tegv'],
+['Creatina Monohidratada 300g - Dux Human Health','79,90','creatina-monohidratada-300g-dux-human-health-1k86l']],
+'Pré-treino e energia': [
+['Thermo Flame (60 tabs) - Black Skull','49,90','thermo-flame-60-tabs-black-skull-1hgvi'],
+['BOPE Pré-Treino 150g - Black Skull','54,90','bope-pre-treino-150g-black-skull-1q4lp'],
+['Beta Alanina Pure 123g - Integralmédica','74,90','beta-alanina-pure-123g-integralmedica-jryaf'],
+['Hórus (150g) - Max Titanium','79,90','horus-150g-max-titanium-321kr'],
+['Kimera (60 Caps) - Iridium Labs','89,90','kimera-60-caps-iridium-labs-19ca3']],
+'Vitaminas e minerais': [
+['Vitamina D3 2000UI (60 caps) - Apisnutri','34,90','vitamina-d3-2000ui-60-caps-apisnutri-esamt'],
+['Magnésio Quelato 350mg (60 caps) - Apisnutri','39,90','magnesio-quelato-350mg-60-caps-apisnutri-i29my'],
+['Biotina Hair e Nails Vitamins 60 caps - MaxiNutri','44,90','biotina-hair-e-nails-vitamins-60-caps-maxinutri-1wrf4'],
+['Magnésio Treonato 500mg 60 caps - BioNutrir','44,90','magnesio-treonato-500mg-60-caps-bionutrir-ng71a'],
+['Nutri Daily Polivitamínico A-Z 610mg 60 caps - Apisnutri','44,90','nutri-daily-polivitaminico-a-z-610mg-60-caps-apisnutri-16b26'],
+['Ferro Plus 30 caps - VitaFor','54,90','ferro-plus-30-caps-vitafor-1dtqe'],
+['Vita D3 + Vit C + Zinco 60 caps - VitaFor','89,90','vita-d3-vit-c-zinco-60-caps-vitafor-f0707']],
+'Colágeno e articulações': [
+['Cúrcuma Golden 60 caps - MaxiNutri','74,90','curcuma-golden-60-caps-maxinutri-1w84l'],
+['Colágeno Hidrolisado 2 em 1 VERISOL (250g) - MaxiNutri','119,90','colageno-hidrolisado-2-em-1-verisol-250g-maxinutri-1j1bd'],
+['Colagentek Tipo II 613mg 60 caps - VitaFor','139,90','colagentek-tipo-ii-613mg-60-caps-vitafor-9kj2r']],
+'Sono e bem-estar': [
+['Acalentus Melatonina (60 caps) - MaxiNutri','39,90','acalentus-melatonina-60-caps-maxinutri-g6g2z'],
+['Acalentus L-Triptofano 60 caps - MaxiNutri','54,90','acalentus-l-triptofano-60-caps-maxinutri-5t3be']],
+'Saúde e rotina': [
+['Extrato de Própolis Verde 30ml - Apisnutri','39,90','extrato-de-propolis-verde-30ml-apisnutri-108o8'],
+['Super Maca Peruana 90 caps 500mg - Gênesis','54,90','super-maca-peruana-90-caps-500mg-genesis-106pb'],
+['Ômega 3 1000mg (60 caps) - Apisnutri','59,90','omega-3-1000mg-60-caps-apisnutri-eh9yv'],
+['Pasta de Amendoim 600g Avelã - Dr Peanut','84,90','pasta-de-amendoim-600g-avela-dr-peanut-1uak5'],
+['Natulax Psyllium 176g - MaxiNutri','89,90','natulax-psyllium-176g-maxinutri-ib3rj'],
+['Coenzima Q10 100mg 60 caps - MaxiNutri','94,90','coenzima-q10-100mg-60-caps-maxinutri-11q57'],
+['Glutamina 100% Pura 300g - Health Time Nutrition','109,90','glutamina-100-pura-300g-health-time-nutrition-irgy9'],
+['Simfort Plus 30 caps - VitaFor','109,90','simfort-plus-30-caps-vitafor-8sc4g']],
+'Acessórios de Treino': [
+['Copo Shaker 600ml Fumê - Probiótica','34,90','copo-shaker-600ml-fume-probiotica-1iwhy'],
+['Corda de Pular PVC 275cm - Hidrolight','42,90','corda-de-pular-pvc-275cm-hidrolight-15ukv'],
+['Coqueteleira Bio-Sport 600ml Preta - Universal Nutrition','44,90','coqueteleira-bio-sport-600ml-preta-universal-nutrition-q370e'],
+['Coqueteleira 600ml Transparente Tampa Preta - New Millen','44,90','coqueteleira-600ml-transparente-tampa-preta-new-millen-y2gf8'],
+['Protetor para Punho Extra Grande - Hidrolight','47,90','protetor-para-punho-extra-grande-hidrolight-flzcp'],
+['Galão Cristal Quadrado 1,5L Transparente - Max Titanium','67,90','galao-cristal-quadrado-15l-transparente-max-titanium-1jydb'],
+['Corda com Rolamento Preta - Starflex','69,90','corda-com-rolamento-preta-starflex-zdm0i'],
+['Galão The Nation Darkness 2,2L','89,90','galao-the-nation-darkness-22l-1th05'],
+['Extensor Braços e Pernas com Borda Dupla - Starflex','99,90','extensor-bracos-e-pernas-com-borda-dupla-starflex-1gk5y'],
+['Kit Mini Band Fraco/Médio/Forte - Starflex','109,90','kit-mini-band-fraco-medio-forte-starflex-hur2o']]
 };
 
-let db = null;
-let auth = null;
-if (typeof firebase !== "undefined") {
-  firebase.initializeApp(FIREBASE_CONFIG);
-  db = firebase.firestore();
-  auth = firebase.auth();
+const limpar = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const slug = t => limpar(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const produtos = Object.entries(CATALOGO).flatMap(([cat, itens]) =>
+  itens.map(([nome, preco, link]) => ({cat, nome, preco, link})));
+const foto = (nome, cat) => BASE + slug(nome) + (cat === 'Acessórios de Treino' ? '.jpg' : '.webp');
+
+document.querySelectorAll('[data-img]').forEach(img => img.src = foto(img.dataset.img));
+
+const $ = id => document.getElementById(id);
+let atual = 'Todos';
+
+function mostrar() {
+  const termo = limpar($('busca').value);
+  const lista = produtos.filter(p => (atual === 'Todos' || p.cat === atual) && limpar(p.nome).includes(termo));
+  $('grade').innerHTML = lista.map(p => `<a class="item" href="${LOJA + p.link}/">
+    <img loading="lazy" src="${foto(p.nome, p.cat)}" alt=""><span>${p.nome}</span>
+    <b>R$ ${p.preco}</b><span class="btn">Comprar na loja</span></a>`).join('');
+  $('vazio').hidden = lista.length > 0;
 }
 
-const busca = document.getElementById("busca");
-const chips = [].slice.call(document.querySelectorAll(".chip"));
-const vazio = document.getElementById("vazio");
-let filtro = "todos";
-
-function norm(s) {
-  return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-}
-function escapar(s) {
-  return String(s || "").replace(/[&<>"']/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-  });
-}
-function formatarPreco(valor) {
-  const texto = String(valor || "").trim();
-  if (!texto) return "";
-  if (/^R\$/i.test(texto)) return texto;
-  const numero = Number(texto.replace(/\./g, "").replace(",", "."));
-  if (!isNaN(numero)) {
-    return numero.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  }
-  return texto;
+function escolher(cat) {
+  atual = cat;
+  [...$('filtros').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
+  mostrar();
 }
 
-function atualizarContagens() {
-  let total = 0;
-  document.querySelectorAll(".cat").forEach(function (sec) {
-    const qtd = sec.querySelectorAll(".card").length;
-    total += qtd;
-    const contador = sec.querySelector(".count");
-    if (contador) contador.textContent = qtd + (qtd === 1 ? " produto" : " produtos");
-    const chip = document.querySelector('.chip[data-filter="' + sec.dataset.cat + '"]');
-    if (chip) {
-      const rotulo = chip.textContent.split("·")[0].trim();
-      chip.textContent = rotulo + " · " + qtd;
-    }
-  });
-  const chipTodos = document.querySelector('.chip[data-filter="todos"]');
-  if (chipTodos) chipTodos.textContent = "Todos · " + total;
-}
-
-function aplicar() {
-  const q = norm(busca.value.trim());
-  let algum = false;
-  document.querySelectorAll(".cat").forEach(function (sec) {
-    const visivelCat = filtro === "todos" || sec.dataset.cat === filtro;
-    let visiveis = 0;
-    sec.querySelectorAll(".card").forEach(function (card) {
-      const ok = visivelCat && (!q || norm(card.dataset.name).indexOf(q) > -1);
-      card.style.display = ok ? "" : "none";
-      if (ok) visiveis++;
-    });
-    sec.style.display = visiveis ? "" : "none";
-    if (visiveis) algum = true;
-  });
-  vazio.style.display = algum ? "none" : "block";
-}
-
-busca.addEventListener("input", aplicar);
-chips.forEach(function (chip) {
-  chip.addEventListener("click", function () {
-    chips.forEach(function (c) { c.classList.remove("active"); });
-    chip.classList.add("active");
-    filtro = chip.dataset.filter;
-    aplicar();
-    if (filtro !== "todos") {
-      const el = document.getElementById(filtro);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  });
+['Todos', ...Object.keys(CATALOGO)].forEach(cat => {
+  const b = document.createElement('button');
+  b.dataset.cat = b.textContent = cat;
+  b.onclick = () => escolher(cat);
+  $('filtros').append(b);
 });
-
-
-document.addEventListener("click", function (e) {
-  const a = e.target.closest ? e.target.closest('a[href^="https://"]') : null;
-  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  e.preventDefault();
-  const url = a.href;
-  function fallback() {
-    let win = null;
-    try { win = window.open(url, "_blank"); } catch (err) { win = null; }
-    if (win) { try { win.opener = null; } catch (err) {} }
-    else { window.location.href = url; }
-  }
-  try {
-    if (window.top && window.top !== window) {
-      const timer = setTimeout(fallback, 900);
-      window.addEventListener("pagehide", function () { clearTimeout(timer); }, { once: true });
-      window.top.location.href = url;
-      return;
-    }
-  } catch (err) { /* janela principal inacessível: cai no fallback */ }
-  fallback();
-});
-
-// ---------- Produtos cadastrados no painel ----------
-function cartaoProduto(produto) {
-  const a = document.createElement("a");
-  a.className = "card";
-  a.href = produto.link || "#";
-  a.target = "_top";
-  a.rel = "noopener";
-  a.dataset.name = norm(produto.nome);
-  a.innerHTML =
-    '<span class="ph">' + (produto.foto ? '<img src="' + escapar(produto.foto) + '" alt="">' : "") + "</span>" +
-    '<span class="info">' +
-      '<span class="name">' + escapar(produto.nome) + "</span>" +
-      '<span class="price">' + escapar(formatarPreco(produto.preco)) + "</span>" +
-      '<span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>' +
-    "</span>";
-  return a;
-}
-
-async function carregarProdutos() {
-  if (!db) return;
-  try {
-    const snap = await db.collection("produtos_tarja").orderBy("criadoEm").get();
-    snap.forEach(function (doc) {
-      const produto = doc.data();
-      const sec = document.querySelector('.cat[data-cat="' + produto.categoria + '"] .grid');
-      if (sec) sec.appendChild(cartaoProduto(produto));
-    });
-    atualizarContagens();
-    aplicar();
-  } catch (err) {
-    console.warn("Não foi possível carregar os produtos do painel.", err);
-  }
-}
+$('busca').oninput = mostrar;
+document.querySelectorAll('[data-ir]').forEach(a => a.onclick = () => { $('busca').value = ''; escolher(a.dataset.ir); });
+escolher('Todos');
 
 // ---------- Área do administrador ----------
 const modal = document.getElementById("modal-admin");
@@ -264,26 +212,32 @@ document.getElementById("form-produto").addEventListener("submit", async functio
   location.reload();
 });
 
-atualizarContagens();
-carregarProdutos();
+/* Produtos cadastrados pelo painel aparecem no catálogo */
+(async function carregarProdutosPainel() {
+  if (typeof db === "undefined" || !db) return;
+  try {
+    const snap = await db.collection("produtos_tarja").orderBy("criadoEm").get();
+    snap.forEach(function (doc) {
+      const p = doc.data();
+      const a = document.createElement("a");
+      a.className = "item";
+      a.href = p.link;
+      a.innerHTML = '<img loading="lazy" src="' + (p.foto || "") + '" alt=""><span>' + escapar(p.nome) + '</span><b>' + escapar(formatarPreco(p.preco)) + '</b><span class="btn">Comprar na loja</span>';
+      document.getElementById("grade").appendChild(a);
+    });
+  } catch (err) { console.warn("Produtos do painel não carregaram.", err); }
+})();
+
 
 /* Animação suave: blocos surgem da borda para o centro ao abrir e rolar */
 (function(){
   var alvos = document.querySelectorAll('.surge-esquerda, .surge-direita');
-  if (!('IntersectionObserver' in window)) {
-    alvos.forEach(function(el){ el.classList.add('visivel'); });
-    return;
-  }
+  if (!('IntersectionObserver' in window)) { alvos.forEach(function(el){ el.classList.add('visivel'); }); return; }
   var observador = new IntersectionObserver(function(entradas){
     entradas.forEach(function(entrada){
-      if (entrada.isIntersecting) {
-        entrada.target.classList.add('visivel');
-        observador.unobserve(entrada.target);
-      }
+      if (entrada.isIntersecting) { entrada.target.classList.add('visivel'); observador.unobserve(entrada.target); }
     });
   }, { threshold: 0.08 });
   alvos.forEach(function(el){ observador.observe(el); });
-  setTimeout(function(){
-    alvos.forEach(function(el){ el.classList.add('visivel'); });
-  }, 2500);
+  setTimeout(function(){ alvos.forEach(function(el){ el.classList.add('visivel'); }); }, 2500);
 })();

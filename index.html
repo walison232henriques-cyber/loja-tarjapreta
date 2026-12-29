@@ -2,481 +2,71 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tarja Preta Suplementos — catálogo</title>
-<meta name="description" content="Catálogo da Tarja Preta Suplementos: whey protein, creatina, pré-treino, vitaminas, acessórios de treino e mais. Toque no produto e finalize a compra na loja oficial.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
-<div class="topo"><span>Pix, cartão e boleto</span><a href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/" target="_top" rel="noopener">Ir para a loja oficial</a></div>
-<header class="hero">
-  <svg class="onda-topo" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L1440,0 L1440,120 C1180,150 980,210 820,300 C660,390 520,470 330,470 C190,470 60,430 0,380 Z" fill="url(#gradAzul)"/><defs><linearGradient id="gradAzul" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00a8ff"/><stop offset="1" stop-color="#0057d9"/></linearGradient></defs></svg>
-  <div class="hero-in">
+<header class="topo">
+  <div class="hero-fundo"></div>
+  <nav class="wrap">
+    <img class="logo" src="https://tarjasuplementos.walisonhenriques.com.br/imagens/logo.jpg" alt="Tarja Preta Suplementos">
+    <span>Pix, cartão e boleto</span>
+    <a class="btn" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/">Comprar agora</a>
+  </nav>
+  <div class="wrap hero">
     <div class="hero-texto surge-esquerda">
-      <img class="logo-mini" src="imagens/logo.jpg" alt="Tarja Preta Suplementos">
       <h1>Mais performance,<br>mais resultado.</h1>
-      <p class="lead">Todos os suplementos e acessórios da loja, separados por categoria. <strong>Toque no produto</strong> e finalize a compra direto na loja oficial.</p>
-      <div class="hero-acoes">
-        <a class="btn-hero" href="#whey">Ver produtos</a>
-        <a class="handle" href="https://www.instagram.com/dr.alexsandro.limma/" target="_top" rel="noopener"><b>@dr.alexsandro.limma</b></a>
-      </div>
+      <p>Suplementos e acessórios separados por categoria. Toque no produto e finalize a compra na loja oficial.</p>
+      <a class="btn claro" href="#catalogo">Ver produtos ▸</a>
     </div>
-    <div class="hero-produto surge-direita">
-      <span class="circulo"></span>
-      <img src="imagens/whey-turbo-refil-907g-morango-black-skull.webp" alt="Whey Turbo Refil 907g Morango - Black Skull">
-    </div>
+    <div class="arte surge-direita"><img data-img="Whey Turbo Refil (907g) Morango - Black Skull" alt="Whey Turbo Refil Black Skull"></div>
   </div>
-  <div class="trust"><span>Pix, cartão e boleto</span><span>8 categorias</span><span>47 produtos</span></div>
 </header>
+<main>
+  <section class="wrap faixa surge-esquerda">
+    <div class="arte"><img data-img="Creatina Monohidratada 300g - Dux Human Health" alt="Creatina Dux"></div>
+    <div><h2>Creatina para a sua rotina de treino</h2>
+      <p>Monohidratada, em três marcas para você escolher.</p>
+      <a class="btn" href="#catalogo" data-ir="Creatina">Ver creatinas ▸</a></div>
+  </section>
+  <section class="wrap faixa inversa onda surge-direita">
+    <div class="arte"><img data-img="Whey Protein Isolado Dux 900g" alt="Whey Isolado Dux"></div>
+    <div><h2>Proteína para bater a meta do dia</h2>
+      <ul><li>Refis de entrada</li><li>Opções isoladas e hidrolisadas</li><li>Vários sabores</li></ul>
+      <a class="btn" href="#catalogo" data-ir="Whey Protein">Ver whey ▸</a></div>
+  </section>
+  <section class="wrap faixa surge-esquerda">
+    <div class="arte"><img data-img="Nutri Daily Polivitamínico A-Z 610mg 60 caps - Apisnutri" alt="Polivitamínico Apisnutri"></div>
+    <div><h2>Vitaminas e minerais</h2>
+      <p>D3, polivitamínico, magnésio, ferro, biotina e mais.</p>
+      <a class="btn" href="#catalogo" data-ir="Vitaminas e minerais">Ver vitaminas ▸</a></div>
+  </section>
 
-<div class="bar"><div class="bar-in">
-  <input class="search" id="busca" type="search" placeholder="Buscar: whey, creatina, coqueteleira…" aria-label="Buscar produto">
-  <nav class="chips" aria-label="Categorias"><button class="chip active" data-filter="todos" type="button">Todos · 47</button><button class="chip" data-filter="whey" type="button">Whey Protein · 9</button><button class="chip" data-filter="creatina" type="button">Creatina · 3</button><button class="chip" data-filter="pretreino" type="button">Pré-treino e energia · 5</button><button class="chip" data-filter="vitaminas" type="button">Vitaminas e minerais · 7</button><button class="chip" data-filter="colageno" type="button">Colágeno e articulações · 3</button><button class="chip" data-filter="sono" type="button">Sono e bem-estar · 2</button><button class="chip" data-filter="outros" type="button">Saúde e rotina · 8</button><button class="chip" data-filter="acessorios" type="button">Acessórios de Treino · 10</button></nav>
-</div></div>
+  <section id="catalogo" class="wrap">
+    <h2>Catálogo</h2>
+    <input id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+    <div id="filtros"></div>
+    <div id="grade"></div>
+    <p id="vazio" hidden>Nenhum produto encontrado. Apague a busca ou escolha outra categoria.</p>
+  </section>
 
-<main class="wrap">
-
-    <section class="cat surge-esquerda" id="whey" data-cat="whey">
-      <div class="cat-head"><h2>Whey Protein</h2><span class="count">9 produtos</span></div>
-      <p class="cat-desc">Proteína para o pós-treino e para bater a meta do dia — do refil de entrada ao isolado premium.</p>
-      <div class="grid">
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/whey-turbo-refil-907g-black-skull-u7zyk/" data-name="whey turbo refil (907g) morango - black skull" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/whey-turbo-refil-907g-morango-black-skull.webp" alt="Whey Turbo Refil (907g) Morango - Black Skull" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Whey Turbo Refil (907g) Morango - Black Skull</span>
-          <span class="price">R$ 119,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/super-whey-refil-900g-max-titanium-1lomc/" data-name="super whey refil 900g baunilha - max titanium" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/super-whey-refil-900g-baunilha-max-titanium.webp" alt="Super Whey Refil 900g Baunilha - Max Titanium" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Super Whey Refil 900g Baunilha - Max Titanium</span>
-          <span class="price">R$ 139,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/super-whey-refil-900g-chocolate-max-titanium-1j7zo/" data-name="super whey refil 900g chocolate - max titanium" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/super-whey-refil-900g-chocolate-max-titanium.webp" alt="Super Whey Refil 900g Chocolate - Max Titanium" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Super Whey Refil 900g Chocolate - Max Titanium</span>
-          <span class="price">R$ 139,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/super-whey-refil-900g-morango-max-titanium-16eeu/" data-name="super whey refil 900g morango - max titanium" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/super-whey-refil-900g-morango-max-titanium.webp" alt="Super Whey Refil 900g Morango - Max Titanium" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Super Whey Refil 900g Morango - Max Titanium</span>
-          <span class="price">R$ 139,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/whey-protein-100-refil-900g-leitinho-health-time-nutrition-wv3qf/" data-name="whey protein 100% refil 900g leitinho - health time nutrition" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/whey-protein-100-refil-900g-leitinho-health-time-nutrition.webp" alt="Whey Protein 100% Refil 900g Leitinho - Health Time Nutrition" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Whey Protein 100% Refil 900g Leitinho - Health Time Nutrition</span>
-          <span class="price">R$ 149,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/whey-protein-100-refil-900g-chocolate-branco-health-time-nutrition-f3i65/" data-name="whey protein 100% refil 900g chocolate branco - health time nutrition" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/whey-protein-100-refil-900g-chocolate-branco-health-time-nutrition.webp" alt="Whey Protein 100% Refil 900g Chocolate Branco - Health Time Nutrition" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Whey Protein 100% Refil 900g Chocolate Branco - Health Time Nutrition</span>
-          <span class="price">R$ 149,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/true-whey-hidrolisado-e-isolado-418g-ebavv/" data-name="true whey hidrolisado e isolado 418g" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/true-whey-hidrolisado-e-isolado-418g.webp" alt="True Whey Hidrolisado e Isolado 418g" loading="lazy"></span>
-        <span class="info">
-          <span class="name">True Whey Hidrolisado e Isolado 418g</span>
-          <span class="price">R$ 219,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/whey-protein-isolado-dux-450g-ng7j2/" data-name="whey protein isolado dux 450g" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/whey-protein-isolado-dux-450g.webp" alt="Whey Protein Isolado Dux 450g" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Whey Protein Isolado Dux 450g</span>
-          <span class="price">R$ 289,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/whey-protein-isolado-dux-900g-mo2ib/" data-name="whey protein isolado dux 900g" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/whey-protein-isolado-dux-900g.webp" alt="Whey Protein Isolado Dux 900g" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Whey Protein Isolado Dux 900g</span>
-          <span class="price">R$ 449,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      </div>
-    </section>
-    <section class="cat surge-direita" id="creatina" data-cat="creatina">
-      <div class="cat-head"><h2>Creatina</h2><span class="count">3 produtos</span></div>
-      <p class="cat-desc">Monohidratada e 100% pure, em três marcas para você escolher.</p>
-      <div class="grid">
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/creatina-monohidratada-300g-new-millen-1lcol/" data-name="creatina monohidratada (300g) - new millen" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/creatina-monohidratada-300g-new-millen.webp" alt="Creatina Monohidratada (300g) - New Millen" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Creatina Monohidratada (300g) - New Millen</span>
-          <span class="price">R$ 59,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/creatine-100-pure-300g-atlhetica-nutrition-1tegv/" data-name="creatine 100% pure 300g - atlhetica nutrition" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/creatine-100-pure-300g-atlhetica-nutrition.webp" alt="Creatine 100% Pure 300g - Atlhetica Nutrition" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Creatine 100% Pure 300g - Atlhetica Nutrition</span>
-          <span class="price">R$ 69,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/creatina-monohidratada-300g-dux-human-health-1k86l/" data-name="creatina monohidratada 300g - dux human health" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/creatina-monohidratada-300g-dux-human-health.webp" alt="Creatina Monohidratada 300g - Dux Human Health" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Creatina Monohidratada 300g - Dux Human Health</span>
-          <span class="price">R$ 79,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      </div>
-    </section>
-    <section class="cat surge-esquerda" id="pretreino" data-cat="pretreino">
-      <div class="cat-head"><h2>Pré-treino e energia</h2><span class="count">5 produtos</span></div>
-      <p class="cat-desc">Para chegar no treino ligado: pré-treinos, beta alanina e termogênicos.</p>
-      <div class="grid">
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/thermo-flame-60-tabs-black-skull-1hgvi/" data-name="thermo flame (60 tabs) - black skull" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/thermo-flame-60-tabs-black-skull.webp" alt="Thermo Flame (60 tabs) - Black Skull" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Thermo Flame (60 tabs) - Black Skull</span>
-          <span class="price">R$ 49,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/bope-pre-treino-150g-black-skull-1q4lp/" data-name="bope pré-treino 150g - black skull" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/bope-pre-treino-150g-black-skull.webp" alt="BOPE Pré-Treino 150g - Black Skull" loading="lazy"></span>
-        <span class="info">
-          <span class="name">BOPE Pré-Treino 150g - Black Skull</span>
-          <span class="price">R$ 54,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/beta-alanina-pure-123g-integralmedica-jryaf/" data-name="beta alanina pure 123g - integralmédica" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/beta-alanina-pure-123g-integralmedica.webp" alt="Beta Alanina Pure 123g - Integralmédica" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Beta Alanina Pure 123g - Integralmédica</span>
-          <span class="price">R$ 74,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/horus-150g-max-titanium-321kr/" data-name="hórus (150g) - max titanium" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/horus-150g-max-titanium.webp" alt="Hórus (150g) - Max Titanium" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Hórus (150g) - Max Titanium</span>
-          <span class="price">R$ 79,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/kimera-60-caps-iridium-labs-19ca3/" data-name="kimera (60 caps) - iridium labs" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/kimera-60-caps-iridium-labs.webp" alt="Kimera (60 Caps) - Iridium Labs" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Kimera (60 Caps) - Iridium Labs</span>
-          <span class="price">R$ 89,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      </div>
-    </section>
-    <section class="cat surge-direita" id="vitaminas" data-cat="vitaminas">
-      <div class="cat-head"><h2>Vitaminas e minerais</h2><span class="count">7 produtos</span></div>
-      <p class="cat-desc">D3, polivitamínico, magnésio, ferro, biotina e mais para a rotina.</p>
-      <div class="grid">
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/vitamina-d3-2000ui-60-caps-apisnutri-esamt/" data-name="vitamina d3 2000ui (60 caps) - apisnutri" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/vitamina-d3-2000ui-60-caps-apisnutri.webp" alt="Vitamina D3 2000UI (60 caps) - Apisnutri" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Vitamina D3 2000UI (60 caps) - Apisnutri</span>
-          <span class="price">R$ 34,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/magnesio-quelato-350mg-60-caps-apisnutri-i29my/" data-name="magnésio quelato 350mg (60 caps) - apisnutri" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/magnesio-quelato-350mg-60-caps-apisnutri.webp" alt="Magnésio Quelato 350mg (60 caps) - Apisnutri" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Magnésio Quelato 350mg (60 caps) - Apisnutri</span>
-          <span class="price">R$ 39,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/biotina-hair-e-nails-vitamins-60-caps-maxinutri-1wrf4/" data-name="biotina hair e nails vitamins 60 caps - maxinutri" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/biotina-hair-e-nails-vitamins-60-caps-maxinutri.webp" alt="Biotina Hair e Nails Vitamins 60 caps - MaxiNutri" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Biotina Hair e Nails Vitamins 60 caps - MaxiNutri</span>
-          <span class="price">R$ 44,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/magnesio-treonato-500mg-60-caps-bionutrir-ng71a/" data-name="magnésio treonato 500mg 60 caps - bionutrir" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/magnesio-treonato-500mg-60-caps-bionutrir.webp" alt="Magnésio Treonato 500mg 60 caps - BioNutrir" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Magnésio Treonato 500mg 60 caps - BioNutrir</span>
-          <span class="price">R$ 44,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/nutri-daily-polivitaminico-a-z-610mg-60-caps-apisnutri-16b26/" data-name="nutri daily polivitamínico a-z 610mg 60 caps - apisnutri" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/nutri-daily-polivitaminico-a-z-610mg-60-caps-apisnutri.webp" alt="Nutri Daily Polivitamínico A-Z 610mg 60 caps - Apisnutri" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Nutri Daily Polivitamínico A-Z 610mg 60 caps - Apisnutri</span>
-          <span class="price">R$ 44,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/ferro-plus-30-caps-vitafor-1dtqe/" data-name="ferro plus 30 caps - vitafor" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/ferro-plus-30-caps-vitafor.webp" alt="Ferro Plus 30 caps - VitaFor" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Ferro Plus 30 caps - VitaFor</span>
-          <span class="price">R$ 54,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/vita-d3-vit-c-zinco-60-caps-vitafor-f0707/" data-name="vita d3 + vit c + zinco 60 caps - vitafor" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/vita-d3-vit-c-zinco-60-caps-vitafor.webp" alt="Vita D3 + Vit C + Zinco 60 caps - VitaFor" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Vita D3 + Vit C + Zinco 60 caps - VitaFor</span>
-          <span class="price">R$ 89,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      </div>
-    </section>
-    <section class="cat surge-esquerda" id="colageno" data-cat="colageno">
-      <div class="cat-head"><h2>Colágeno e articulações</h2><span class="count">3 produtos</span></div>
-      <p class="cat-desc">Colágeno hidrolisado, tipo II e cúrcuma.</p>
-      <div class="grid">
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/curcuma-golden-60-caps-maxinutri-1w84l/" data-name="cúrcuma golden 60 caps - maxinutri" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/curcuma-golden-60-caps-maxinutri.webp" alt="Cúrcuma Golden 60 caps - MaxiNutri" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Cúrcuma Golden 60 caps - MaxiNutri</span>
-          <span class="price">R$ 74,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/colageno-hidrolisado-2-em-1-verisol-250g-maxinutri-1j1bd/" data-name="colágeno hidrolisado 2 em 1 verisol (250g) - maxinutri" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/colageno-hidrolisado-2-em-1-verisol-250g-maxinutri.webp" alt="Colágeno Hidrolisado 2 em 1 VERISOL (250g) - MaxiNutri" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Colágeno Hidrolisado 2 em 1 VERISOL (250g) - MaxiNutri</span>
-          <span class="price">R$ 119,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/colagentek-tipo-ii-613mg-60-caps-vitafor-9kj2r/" data-name="colagentek tipo ii 613mg 60 caps - vitafor" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/colagentek-tipo-ii-613mg-60-caps-vitafor.webp" alt="Colagentek Tipo II 613mg 60 caps - VitaFor" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Colagentek Tipo II 613mg 60 caps - VitaFor</span>
-          <span class="price">R$ 139,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      </div>
-    </section>
-    <section class="cat surge-direita" id="sono" data-cat="sono">
-      <div class="cat-head"><h2>Sono e bem-estar</h2><span class="count">2 produtos</span></div>
-      <p class="cat-desc">Melatonina e L-triptofano para a sua rotina da noite.</p>
-      <div class="grid">
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/acalentus-melatonina-60-caps-maxinutri-g6g2z/" data-name="acalentus melatonina (60 caps) - maxinutri" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/acalentus-melatonina-60-caps-maxinutri.webp" alt="Acalentus Melatonina (60 caps) - MaxiNutri" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Acalentus Melatonina (60 caps) - MaxiNutri</span>
-          <span class="price">R$ 39,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/acalentus-l-triptofano-60-caps-maxinutri-5t3be/" data-name="acalentus l-triptofano 60 caps - maxinutri" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/acalentus-l-triptofano-60-caps-maxinutri.webp" alt="Acalentus L-Triptofano 60 caps - MaxiNutri" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Acalentus L-Triptofano 60 caps - MaxiNutri</span>
-          <span class="price">R$ 54,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      </div>
-    </section>
-    <section class="cat surge-esquerda" id="outros" data-cat="outros">
-      <div class="cat-head"><h2>Saúde e rotina</h2><span class="count">8 produtos</span></div>
-      <p class="cat-desc">Ômega 3, psyllium, probiótico, glutamina, pasta de amendoim e mais.</p>
-      <div class="grid">
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/extrato-de-propolis-verde-30ml-apisnutri-108o8/" data-name="extrato de própolis verde 30ml - apisnutri" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/extrato-de-propolis-verde-30ml-apisnutri.webp" alt="Extrato de Própolis Verde 30ml - Apisnutri" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Extrato de Própolis Verde 30ml - Apisnutri</span>
-          <span class="price">R$ 39,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/super-maca-peruana-90-caps-500mg-genesis-106pb/" data-name="super maca peruana 90 caps 500mg - gênesis" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/super-maca-peruana-90-caps-500mg-genesis.webp" alt="Super Maca Peruana 90 caps 500mg - Gênesis" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Super Maca Peruana 90 caps 500mg - Gênesis</span>
-          <span class="price">R$ 54,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/omega-3-1000mg-60-caps-apisnutri-eh9yv/" data-name="ômega 3 1000mg (60 caps) - apisnutri" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/omega-3-1000mg-60-caps-apisnutri.webp" alt="Ômega 3 1000mg (60 caps) - Apisnutri" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Ômega 3 1000mg (60 caps) - Apisnutri</span>
-          <span class="price">R$ 59,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/pasta-de-amendoim-600g-avela-dr-peanut-1uak5/" data-name="pasta de amendoim 600g avelã - dr peanut" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/pasta-de-amendoim-600g-avela-dr-peanut.webp" alt="Pasta de Amendoim 600g Avelã - Dr Peanut" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Pasta de Amendoim 600g Avelã - Dr Peanut</span>
-          <span class="price">R$ 84,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/natulax-psyllium-176g-maxinutri-ib3rj/" data-name="natulax psyllium 176g - maxinutri" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/natulax-psyllium-176g-maxinutri.webp" alt="Natulax Psyllium 176g - MaxiNutri" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Natulax Psyllium 176g - MaxiNutri</span>
-          <span class="price">R$ 89,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/coenzima-q10-100mg-60-caps-maxinutri-11q57/" data-name="coenzima q10 100mg 60 caps - maxinutri" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/coenzima-q10-100mg-60-caps-maxinutri.webp" alt="Coenzima Q10 100mg 60 caps - MaxiNutri" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Coenzima Q10 100mg 60 caps - MaxiNutri</span>
-          <span class="price">R$ 94,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/glutamina-100-pura-300g-health-time-nutrition-irgy9/" data-name="glutamina 100% pura 300g - health time nutrition" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/glutamina-100-pura-300g-health-time-nutrition.webp" alt="Glutamina 100% Pura 300g - Health Time Nutrition" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Glutamina 100% Pura 300g - Health Time Nutrition</span>
-          <span class="price">R$ 109,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/simfort-plus-30-caps-vitafor-8sc4g/" data-name="simfort plus 30 caps - vitafor" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/simfort-plus-30-caps-vitafor.webp" alt="Simfort Plus 30 caps - VitaFor" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Simfort Plus 30 caps - VitaFor</span>
-          <span class="price">R$ 109,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      </div>
-    </section>
-    <section class="cat surge-direita" id="acessorios" data-cat="acessorios">
-      <div class="cat-head"><h2>Acessórios de Treino</h2><span class="count">10 produtos</span></div>
-      <p class="cat-desc">Coqueteleiras, galões, cordas e elásticos para acompanhar o treino — e o whey.</p>
-      <div class="grid">
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/copo-shaker-600ml-fume-probiotica-1iwhy/" data-name="copo shaker 600ml fumê - probiótica" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/copo-shaker-600ml-fume-probiotica.jpg" alt="Copo Shaker 600ml Fumê - Probiótica" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Copo Shaker 600ml Fumê - Probiótica</span>
-          <span class="price">R$ 34,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/corda-de-pular-pvc-275cm-hidrolight-15ukv/" data-name="corda de pular pvc 275cm - hidrolight" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/corda-de-pular-pvc-275cm-hidrolight.jpg" alt="Corda de Pular PVC 275cm - Hidrolight" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Corda de Pular PVC 275cm - Hidrolight</span>
-          <span class="price">R$ 42,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/coqueteleira-bio-sport-600ml-preta-universal-nutrition-q370e/" data-name="coqueteleira bio-sport 600ml preta - universal nutrition" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/coqueteleira-bio-sport-600ml-preta-universal-nutrition.jpg" alt="Coqueteleira Bio-Sport 600ml Preta - Universal Nutrition" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Coqueteleira Bio-Sport 600ml Preta - Universal Nutrition</span>
-          <span class="price">R$ 44,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/coqueteleira-600ml-transparente-tampa-preta-new-millen-y2gf8/" data-name="coqueteleira 600ml transparente tampa preta - new millen" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/coqueteleira-600ml-transparente-tampa-preta-new-millen.jpg" alt="Coqueteleira 600ml Transparente Tampa Preta - New Millen" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Coqueteleira 600ml Transparente Tampa Preta - New Millen</span>
-          <span class="price">R$ 44,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/protetor-para-punho-extra-grande-hidrolight-flzcp/" data-name="protetor para punho extra grande - hidrolight" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/protetor-para-punho-extra-grande-hidrolight.jpg" alt="Protetor para Punho Extra Grande - Hidrolight" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Protetor para Punho Extra Grande - Hidrolight</span>
-          <span class="price">R$ 47,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/galao-cristal-quadrado-15l-transparente-max-titanium-1jydb/" data-name="galão cristal quadrado 1,5l transparente - max titanium" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/galao-cristal-quadrado-1-5l-transparente-max-titanium.jpg" alt="Galão Cristal Quadrado 1,5L Transparente - Max Titanium" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Galão Cristal Quadrado 1,5L Transparente - Max Titanium</span>
-          <span class="price">R$ 67,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/corda-com-rolamento-preta-starflex-zdm0i/" data-name="corda com rolamento preta - starflex" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/corda-com-rolamento-preta-starflex.jpg" alt="Corda com Rolamento Preta - Starflex" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Corda com Rolamento Preta - Starflex</span>
-          <span class="price">R$ 69,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/galao-the-nation-darkness-22l-1th05/" data-name="galão the nation darkness 2,2l" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/galao-the-nation-darkness-2-2l.jpg" alt="Galão The Nation Darkness 2,2L" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Galão The Nation Darkness 2,2L</span>
-          <span class="price">R$ 89,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/extensor-bracos-e-pernas-com-borda-dupla-starflex-1gk5y/" data-name="extensor braços e pernas com borda dupla - starflex" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/extensor-bracos-e-pernas-com-borda-dupla-starflex.jpg" alt="Extensor Braços e Pernas com Borda Dupla - Starflex" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Extensor Braços e Pernas com Borda Dupla - Starflex</span>
-          <span class="price">R$ 99,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      <a class="card" href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/kit-mini-band-fraco-medio-forte-starflex-hur2o/" data-name="kit mini band fraco/médio/forte - starflex" target="_top" rel="noopener">
-        <span class="ph"><img src="imagens/kit-mini-band-fraco-medio-forte-starflex.jpg" alt="Kit Mini Band Fraco/Médio/Forte - Starflex" loading="lazy"></span>
-        <span class="info">
-          <span class="name">Kit Mini Band Fraco/Médio/Forte - Starflex</span>
-          <span class="price">R$ 109,90</span>
-          <span class="buy">Comprar na loja <span aria-hidden="true">↗</span></span>
-        </span>
-      </a>
-      </div>
-    </section>
-  <p class="empty" id="vazio">Nenhum produto encontrado com esse nome.<br>Apague a busca ou escolha outra categoria.</p>
-
-  <footer>
-    <p>Preços exibidos conforme a loja em 14/12/2026 — o valor final, o frete e as formas de pagamento aparecem na página do produto.<br>
-    Loja oficial: <a href="https://tarjapretasuplementos.lojavirtualnuvem.com.br/" target="_top" rel="noopener">tarjapretasuplementos.lojavirtualnuvem.com.br</a></p>
-    <p class="warn">Suplemento alimentar não é medicamento. Não exceda a recomendação diária de consumo indicada na embalagem.</p>
-    <p>Tarja Preta Suplementos · @dr.alexsandro.limma</p>
-  </footer>
-
-  <p><button class="admin-link" id="abrir-admin" type="button">Área do administrador</button></p>
+  <section class="info">
+    <div class="wrap cartoes">
+      <div><h3>Loja oficial</h3><p>A compra é finalizada direto na loja.</p></div>
+      <div><h3>Pagamento</h3><p>Pix, cartão e boleto.</p></div>
+      <div><h3>Variedade</h3><p>Suplementos e acessórios de treino.</p></div>
+    </div>
+  </section>
 </main>
-
+<footer>
+  <div class="chamada"><strong>Comece hoje.</strong><a class="btn claro" href="#catalogo">Escolher produto ▸</a></div>
+  <p>Preços conforme a loja em 14/12/2026. Valor final e frete aparecem na página do produto.<br>
+  Suplemento alimentar não é medicamento. Não exceda a recomendação diária da embalagem.<br>
+  Tarja Preta Suplementos · <a href="https://www.instagram.com/dr.alexsandro.limma/">@dr.alexsandro.limma</a></p>
+</footer>
+<p style="text-align:center;padding:18px"><button class="admin-link" id="abrir-admin" type="button">Área do administrador</button></p>
 <div class="modal" id="modal-admin" role="dialog" aria-modal="true" aria-label="Área do administrador">
   <div class="modal-caixa">
     <div id="tela-login">
@@ -530,6 +120,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>
