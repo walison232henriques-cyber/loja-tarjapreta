@@ -91,3 +91,7 @@ nav span{font-size:.8rem}
 
 /* Selo Grupo AFL no rodapé */
 .selo-afl{display:block;width:120px;height:auto;margin:0 auto;padding:18px 0 26px;background:#0a0a12}
+
+/* Topo v4: sem a frase, logo preenchendo metade da área */
+.logo{height:auto;width:min(560px,50vw)}
+@media(max-width:720px){.logo{width:min(420px,88vw)}}
