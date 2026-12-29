@@ -1,3 +1,20 @@
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAN8jM6CJgV52SpJuzl1Pw-2EifgAu6-M8",
+  authDomain: "minhas-vendas-668ae.firebaseapp.com",
+  projectId: "minhas-vendas-668ae",
+  storageBucket: "minhas-vendas-668ae.firebasestorage.app",
+  messagingSenderId: "72175547279",
+  appId: "1:72175547279:web:a1b1444e16da7769dad1fa",
+  measurementId: "G-L1PGSH53KR"
+};
+
+let db = null;
+let auth = null;
+if (typeof firebase !== "undefined") {
+  firebase.initializeApp(FIREBASE_CONFIG);
+  db = firebase.firestore();
+  auth = firebase.auth();
+}
 const BASE = 'https://tarjasuplementos.walisonhenriques.com.br/imagens/';
 const LOJA = 'https://tarjapretasuplementos.lojavirtualnuvem.com.br/produtos/';
 // categoria => [nome, preço, final do link na loja]
