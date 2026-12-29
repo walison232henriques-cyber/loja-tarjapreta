@@ -112,6 +112,17 @@ $('busca').oninput = mostrar;
 document.querySelectorAll('[data-ir]').forEach(a => a.onclick = () => { $('busca').value = ''; escolher(a.dataset.ir); });
 escolher('Todos');
 
+
+function escapar(s) {
+  return String(s || "").replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function formatarPreco(preco) {
+  const texto = String(preco || "").trim();
+  return texto.startsWith("R$") ? texto : "R$ " + texto;
+}
+
 // ---------- Área do administrador ----------
 const modal = document.getElementById("modal-admin");
 const telaLogin = document.getElementById("tela-login");
