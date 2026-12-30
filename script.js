@@ -255,6 +255,23 @@ document.getElementById("form-produto").addEventListener("submit", async functio
   location.reload();
 });
 
+/* O painel grava a categoria como código (ex.: "vitaminas");
+   aqui ela vira o nome do filtro do catálogo (ex.: "Vitaminas e minerais") */
+function normalizarCategoria(categoria) {
+  const mapa = {
+    whey: "Whey Protein",
+    creatina: "Creatina",
+    pretreino: "Pré-treino e energia",
+    vitaminas: "Vitaminas e minerais",
+    colageno: "Colágeno e articulações",
+    sono: "Sono e bem-estar",
+    outros: "Saúde e rotina",
+    acessorios: "Acessórios de Treino"
+  };
+  const texto = String(categoria || "").trim();
+  return mapa[texto.toLowerCase()] || texto || "Outros";
+}
+
 /* Produtos cadastrados pelo painel aparecem no catálogo */
 (async function carregarProdutosPainel() {
   if (typeof db === "undefined" || !db) return;
@@ -264,7 +281,7 @@ document.getElementById("form-produto").addEventListener("submit", async functio
       const p = doc.data();
       return {
         painel: true,
-        cat: p.categoria || "Outros",
+        cat: normalizarCategoria(p.categoria),
         nome: p.nome || "",
         preco: p.preco || "",
         link: p.link || "#",
