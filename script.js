@@ -312,7 +312,7 @@ function normalizarCategoria(categoria) {
 const DESTAQUES = [
   { id: "hero", rotulo: "Foto principal (topo)", img: "destaque-hero-img" },
   { id: "d1", rotulo: "Bloco 1 — Creatina", img: "destaque-1-img", titulo: "destaque-1-titulo", texto: "destaque-1-texto" },
-  { id: "d2", rotulo: "Bloco 2 — Whey", img: "destaque-2-img", titulo: "destaque-2-titulo" },
+  { id: "d2", rotulo: "Bloco 2 — Whey", img: "destaque-2-img", titulo: "destaque-2-titulo", texto: "destaque-2-texto" },
   { id: "d3", rotulo: "Bloco 3 — Vitaminas", img: "destaque-3-img", titulo: "destaque-3-titulo", texto: "destaque-3-texto" }
 ];
 function aplicarDestaques(dados) {
@@ -334,11 +334,16 @@ function aplicarDestaques(dados) {
 
 const abaProdutos = document.getElementById("aba-produtos");
 const abaDestaques = document.getElementById("aba-destaques");
+function marcarAba(destaques) {
+  document.getElementById("menu-produtos").classList.toggle("ativo", !destaques);
+  document.getElementById("menu-destaques").classList.toggle("ativo", destaques);
+  document.getElementById("titulo-painel").textContent = destaques ? "Destaques do início" : "Cadastrar produto";
+}
 document.getElementById("menu-produtos").addEventListener("click", function () {
-  abaProdutos.hidden = false; abaDestaques.hidden = true;
+  abaProdutos.hidden = false; abaDestaques.hidden = true; marcarAba(false);
 });
 document.getElementById("menu-destaques").addEventListener("click", async function () {
-  abaProdutos.hidden = true; abaDestaques.hidden = false;
+  abaProdutos.hidden = true; abaDestaques.hidden = false; marcarAba(true);
   montarFormDestaques();
 });
 async function montarFormDestaques() {
@@ -350,9 +355,13 @@ async function montarFormDestaques() {
   } catch (err) {}
   form.innerHTML = DESTAQUES.map(function (d) {
     const v = atuais[d.id] || {};
+    const imgAtual = document.getElementById(d.img);
+    const titAtual = d.titulo ? document.getElementById(d.titulo).textContent : "";
+    const txtAtual = d.texto ? document.getElementById(d.texto).textContent : "";
     return "<fieldset><legend>" + d.rotulo + "</legend>" +
-      (d.titulo ? '<label class="campo"><span>Título</span><input id="dest-' + d.id + '-titulo" value="' + escapar(v.titulo || "") + '"></label>' : "") +
-      (d.texto ? '<label class="campo"><span>Texto</span><input id="dest-' + d.id + '-texto" value="' + escapar(v.texto || "") + '"></label>' : "") +
+      (imgAtual && imgAtual.src ? '<img class="prev-destaque" src="' + imgAtual.src + '" alt="">' : "") +
+      (d.titulo ? '<label class="campo"><span>Título</span><input id="dest-' + d.id + '-titulo" value="' + escapar(v.titulo || titAtual) + '"></label>' : "") +
+      (d.texto ? '<label class="campo"><span>Texto</span><input id="dest-' + d.id + '-texto" value="' + escapar(v.texto || txtAtual) + '"></label>' : "") +
       '<label class="campo"><span>Foto (enviar imagem)</span><input id="dest-' + d.id + '-arquivo" type="file" accept="image/*"></label>' +
       '<label class="campo"><span>Ou link da foto</span><input id="dest-' + d.id + '-url" type="url" placeholder="https://..."></label>' +
       "</fieldset>";

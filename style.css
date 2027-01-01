@@ -117,3 +117,12 @@ html,body{overflow-x:hidden;max-width:100%}
 .btn:hover{box-shadow:0 0 26px rgba(214,0,255,.95),0 0 60px rgba(192,38,255,.5)}
 .btn.claro{background:#fff;color:#5b21b6;box-shadow:0 0 18px rgba(192,38,255,.55)}
 #filtros button[aria-pressed=true]{background:linear-gradient(92deg,#8b2bff,#d600ff);box-shadow:0 0 16px rgba(192,38,255,.7)}
+
+/* Administrador legível */
+.modal{background:rgba(5,5,12,.88)}
+.modal-caixa{background:#171321;color:#f4f1ff;border:1px solid rgba(255,255,255,.22);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.65)}
+.modal-caixa .campo input,.modal-caixa .campo select{background:#0f0c18;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:11px}
+.modal-caixa fieldset{border:1px solid rgba(255,255,255,.22);border-radius:14px;margin:14px 0;padding:14px}
+.menu-admin{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.menu-admin .btn.ativo{outline:3px solid #fff;outline-offset:2px}
+.prev-destaque{width:120px;height:120px;object-fit:cover;border-radius:14px;display:block;margin:8px 0}
