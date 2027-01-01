@@ -372,7 +372,12 @@ document.getElementById("form-destaques").addEventListener("submit", async funct
     if (a && a.files[0]) item.foto = await lerFoto(a.files[0]);
     if (Object.keys(item).length) dados[d.id] = item;
   }
-  await db.collection("config_tarja").doc("destaques").set(dados, { merge: true });
-  alert("Destaques salvos! Já aparecem no início da página para todos.");
-  location.reload();
+  try {
+    await db.collection("config_tarja").doc("destaques").set(dados, { merge: true });
+    alert("Destaques salvos! Já aparecem no início da página para todos.");
+    location.reload();
+  } catch (err) {
+    console.error(err);
+    alert("Não consegui salvar os destaques. Erro: " + (err.code || err.message || err) + "\nMe manda print desta mensagem.");
+  }
 });
