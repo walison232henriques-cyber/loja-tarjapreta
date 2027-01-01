@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tarja Preta Suplementos — catálogo</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <header class="topo">
@@ -20,26 +20,26 @@
       <p>Suplementos e acessórios separados por categoria. Toque no produto e finalize a compra na loja oficial.</p>
       <a class="btn claro" href="#catalogo">Ver produtos ▸</a>
     </div>
-    <div class="arte surge-direita"><img data-img="Whey Turbo Refil (907g) Morango - Black Skull" alt="Whey Turbo Refil Black Skull"></div>
+    <div class="arte surge-direita"><img id="destaque-hero-img" data-img="Whey Turbo Refil (907g) Morango - Black Skull" alt="Whey Turbo Refil Black Skull"></div>
   </div>
 </header>
 <main>
   <section class="wrap faixa surge-esquerda">
-    <div class="arte"><img data-img="Creatina Monohidratada 300g - Dux Human Health" alt="Creatina Dux"></div>
-    <div><h2>Creatina para a sua rotina de treino</h2>
-      <p>Monohidratada, em três marcas para você escolher.</p>
+    <div class="arte"><img id="destaque-1-img" data-img="Creatina Monohidratada 300g - Dux Human Health" alt="Creatina Dux"></div>
+    <div><h2 id="destaque-1-titulo">Creatina para a sua rotina de treino</h2>
+      <p id="destaque-1-texto">Monohidratada, em três marcas para você escolher.</p>
       <a class="btn" href="#catalogo" data-ir="Creatina">Ver creatinas ▸</a></div>
   </section>
   <section class="wrap faixa inversa onda surge-direita">
-    <div class="arte"><img data-img="Whey Protein Isolado Dux 900g" alt="Whey Isolado Dux"></div>
-    <div><h2>Proteína para bater a meta do dia</h2>
+    <div class="arte"><img id="destaque-2-img" data-img="Whey Protein Isolado Dux 900g" alt="Whey Isolado Dux"></div>
+    <div><h2 id="destaque-2-titulo">Proteína para bater a meta do dia</h2>
       <ul><li>Refis de entrada</li><li>Opções isoladas e hidrolisadas</li><li>Vários sabores</li></ul>
       <a class="btn" href="#catalogo" data-ir="Whey Protein">Ver whey ▸</a></div>
   </section>
   <section class="wrap faixa surge-esquerda">
-    <div class="arte"><img data-img="Nutri Daily Polivitamínico A-Z 610mg 60 caps - Apisnutri" alt="Polivitamínico Apisnutri"></div>
-    <div><h2>Vitaminas e minerais</h2>
-      <p>D3, polivitamínico, magnésio, ferro, biotina e mais.</p>
+    <div class="arte"><img id="destaque-3-img" data-img="Nutri Daily Polivitamínico A-Z 610mg 60 caps - Apisnutri" alt="Polivitamínico Apisnutri"></div>
+    <div><h2 id="destaque-3-titulo">Vitaminas e minerais</h2>
+      <p id="destaque-3-texto">D3, polivitamínico, magnésio, ferro, biotina e mais.</p>
       <a class="btn" href="#catalogo" data-ir="Vitaminas e minerais">Ver vitaminas ▸</a></div>
   </section>
 
@@ -85,6 +85,16 @@
     <div id="tela-painel" hidden>
       <h2>Cadastrar produto</h2>
       <p class="status" id="status-painel"></p>
+      <nav class="menu-admin">
+        <button class="btn" type="button" id="menu-produtos">Produtos</button>
+        <button class="btn secundario" type="button" id="menu-destaques">Destaques do início</button>
+      </nav>
+      <div id="aba-destaques" hidden>
+        <h3>Destaques e lançamentos do início</h3>
+        <p>Troque a foto, o título e o texto dos blocos do início da página. Deixe em branco o que não quiser mudar.</p>
+        <form id="form-destaques"></form>
+      </div>
+      <div id="aba-produtos">
       <form id="form-produto">
         <label class="campo"><span>Nome do produto</span><input id="produto-nome" required placeholder="Ex.: Creatina 300g - Marca"></label>
         <label class="campo"><span>Categoria</span>
@@ -113,6 +123,7 @@
         <h3>Produtos cadastrados pelo painel</h3>
         <div id="lista-admin"></div>
       </div>
+      </div>
     </div>
   </div>
 </div>
@@ -120,6 +131,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="script.js?v=15"></script>
+<script src="script.js?v=16"></script>
 </body>
 </html>

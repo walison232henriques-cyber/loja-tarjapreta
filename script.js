@@ -306,3 +306,73 @@ function normalizarCategoria(categoria) {
   alvos.forEach(function(el){ observador.observe(el); });
 
 })();
+
+/* Destaques do início editáveis pelo administrador (config_tarja/destaques) */
+const DESTAQUES = [
+  { id: "hero", rotulo: "Foto principal (topo)", img: "destaque-hero-img" },
+  { id: "d1", rotulo: "Bloco 1 — Creatina", img: "destaque-1-img", titulo: "destaque-1-titulo", texto: "destaque-1-texto" },
+  { id: "d2", rotulo: "Bloco 2 — Whey", img: "destaque-2-img", titulo: "destaque-2-titulo" },
+  { id: "d3", rotulo: "Bloco 3 — Vitaminas", img: "destaque-3-img", titulo: "destaque-3-titulo", texto: "destaque-3-texto" }
+];
+function aplicarDestaques(dados) {
+  if (!dados) return;
+  DESTAQUES.forEach(function (d) {
+    const v = dados[d.id]; if (!v) return;
+    if (v.foto) { const el = document.getElementById(d.img); if (el) el.src = v.foto; }
+    if (v.titulo && d.titulo) document.getElementById(d.titulo).textContent = v.titulo;
+    if (v.texto && d.texto) document.getElementById(d.texto).textContent = v.texto;
+  });
+}
+(async function carregarDestaques() {
+  if (!db) return;
+  try {
+    const doc = await db.collection("config_tarja").doc("destaques").get();
+    if (doc.exists) aplicarDestaques(doc.data());
+  } catch (err) { console.warn("Destaques não carregaram.", err); }
+})();
+
+const abaProdutos = document.getElementById("aba-produtos");
+const abaDestaques = document.getElementById("aba-destaques");
+document.getElementById("menu-produtos").addEventListener("click", function () {
+  abaProdutos.hidden = false; abaDestaques.hidden = true;
+});
+document.getElementById("menu-destaques").addEventListener("click", async function () {
+  abaProdutos.hidden = true; abaDestaques.hidden = false;
+  montarFormDestaques();
+});
+async function montarFormDestaques() {
+  const form = document.getElementById("form-destaques");
+  let atuais = {};
+  try {
+    const doc = await db.collection("config_tarja").doc("destaques").get();
+    if (doc.exists) atuais = doc.data();
+  } catch (err) {}
+  form.innerHTML = DESTAQUES.map(function (d) {
+    const v = atuais[d.id] || {};
+    return "<fieldset><legend>" + d.rotulo + "</legend>" +
+      (d.titulo ? '<label class="campo"><span>Título</span><input id="dest-' + d.id + '-titulo" value="' + escapar(v.titulo || "") + '"></label>' : "") +
+      (d.texto ? '<label class="campo"><span>Texto</span><input id="dest-' + d.id + '-texto" value="' + escapar(v.texto || "") + '"></label>' : "") +
+      '<label class="campo"><span>Foto (enviar imagem)</span><input id="dest-' + d.id + '-arquivo" type="file" accept="image/*"></label>' +
+      '<label class="campo"><span>Ou link da foto</span><input id="dest-' + d.id + '-url" type="url" placeholder="https://..."></label>' +
+      "</fieldset>";
+  }).join("") + '<div class="botoes"><button class="btn" type="submit">Salvar destaques</button></div>';
+}
+document.getElementById("form-destaques").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  const dados = {};
+  for (const d of DESTAQUES) {
+    const item = {};
+    const t = document.getElementById("dest-" + d.id + "-titulo");
+    const x = document.getElementById("dest-" + d.id + "-texto");
+    const u = document.getElementById("dest-" + d.id + "-url");
+    const a = document.getElementById("dest-" + d.id + "-arquivo");
+    if (t && t.value.trim()) item.titulo = t.value.trim();
+    if (x && x.value.trim()) item.texto = x.value.trim();
+    if (u && u.value.trim()) item.foto = u.value.trim();
+    if (a && a.files[0]) item.foto = await lerFoto(a.files[0]);
+    if (Object.keys(item).length) dados[d.id] = item;
+  }
+  await db.collection("config_tarja").doc("destaques").set(dados, { merge: true });
+  alert("Destaques salvos! Já aparecem no início da página para todos.");
+  location.reload();
+});
