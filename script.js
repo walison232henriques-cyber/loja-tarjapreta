@@ -192,6 +192,7 @@ async function listarProdutosAdmin() {
     return;
   }
   snap.forEach(function (doc) {
+    if (doc.id === "destaques-inicio") return;
     const produto = doc.data();
     const item = document.createElement("div");
     item.className = "item-admin";
@@ -277,7 +278,7 @@ function normalizarCategoria(categoria) {
   if (typeof db === "undefined" || !db) return;
   try {
     const snap = await db.collection("produtos_tarja").orderBy("criadoEm").get();
-    produtosPainel = snap.docs.map(function (doc) {
+    produtosPainel = snap.docs.filter(function (doc) { return doc.id !== "destaques-inicio"; }).map(function (doc) {
       const p = doc.data();
       return {
         painel: true,
@@ -326,7 +327,7 @@ function aplicarDestaques(dados) {
 (async function carregarDestaques() {
   if (!db) return;
   try {
-    const doc = await db.collection("config_tarja").doc("destaques").get();
+    const doc = await db.collection("produtos_tarja").doc("destaques-inicio").get();
     if (doc.exists) aplicarDestaques(doc.data());
   } catch (err) { console.warn("Destaques não carregaram.", err); }
 })();
@@ -344,7 +345,7 @@ async function montarFormDestaques() {
   const form = document.getElementById("form-destaques");
   let atuais = {};
   try {
-    const doc = await db.collection("config_tarja").doc("destaques").get();
+    const doc = await db.collection("produtos_tarja").doc("destaques-inicio").get();
     if (doc.exists) atuais = doc.data();
   } catch (err) {}
   form.innerHTML = DESTAQUES.map(function (d) {
@@ -373,7 +374,7 @@ document.getElementById("form-destaques").addEventListener("submit", async funct
     if (Object.keys(item).length) dados[d.id] = item;
   }
   try {
-    await db.collection("config_tarja").doc("destaques").set(dados, { merge: true });
+    await db.collection("produtos_tarja").doc("destaques-inicio").set(dados, { merge: true });
     alert("Destaques salvos! Já aparecem no início da página para todos.");
     location.reload();
   } catch (err) {
