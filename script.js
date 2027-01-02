@@ -363,7 +363,7 @@ async function montarFormDestaques() {
       (d.titulo ? '<label class="campo"><span>Título</span><input id="dest-' + d.id + '-titulo" value="' + escapar(v.titulo || titAtual) + '"></label>' : "") +
       (d.texto ? '<label class="campo"><span>Texto</span><input id="dest-' + d.id + '-texto" value="' + escapar(v.texto || txtAtual) + '"></label>' : "") +
       '<label class="campo"><span>Foto (enviar imagem)</span><input id="dest-' + d.id + '-arquivo" type="file" accept="image/*"></label>' +
-      '<label class="campo"><span>Ou link da foto</span><input id="dest-' + d.id + '-url" type="url" placeholder="https://..."></label>' +
+      '<label class="campo"><span>Ou link da foto</span><input id="dest-' + d.id + '-url" type="url" placeholder="https://..." value="' + escapar(imgAtual && imgAtual.src && !imgAtual.src.startsWith('data:') ? imgAtual.src : '') + '"></label>' +
       "</fieldset>";
   }).join("") + '<div class="botoes"><button class="btn" type="submit">Salvar destaques</button></div>';
 }
