@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tarjasuplementos.walisonhenriques.com.br/sitemap.xml
